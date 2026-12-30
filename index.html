@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03100c">
+<meta property="og:title" content="Магія українського слова">
+<meta property="og:description" content="Привітання для Ірини Юріївни">
+<title>Магія українського слова</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#d9ac4a;--paper:#efe0bd;--ink:#35210d;
+--gg:linear-gradient(170deg,#fff3c4 15%,#e0b453 42%,#a87824 58%,#ffe29a 78%,#b8862c);
+--serif:'Cormorant Garamond',Georgia,serif;--script:'Great Vibes','Marck Script',cursive;
+--stitch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%23b98a2e'%3E%3Cpath d='M12 0l4 4-4 4-4-4zM4 8l4 4-4 4-4-4zM20 8l4 4-4 4-4-4zM12 16l4 4-4 4-4-4zM12 9l3 3-3 3-3-3z'/%3E%3C/svg%3E");
+--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .05 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{overflow-x:hidden}
+body{background:#03100c;color:var(--paper);font-family:var(--serif);font-weight:600;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(60% 42% at 50% 40%,#1b6b5188,transparent 70%),radial-gradient(130% 90% at 50% 15%,#0e3f31,#03100c 80%)}
+body::after{content:'';position:fixed;inset:0 -25%;pointer-events:none;background:linear-gradient(112deg,transparent 36%,#ffdc8a14 46%,transparent 54%,#ffdc8a0d 62%,transparent 70%);animation:beam 13s ease-in-out infinite alternate}
+@keyframes beam{to{transform:translateX(14%)}}
+#shade{position:fixed;inset:0;background:#010403;opacity:0;transition:opacity 3s}
+.dark #shade{opacity:.85}
+#sky{position:fixed;top:0;left:0;pointer-events:none;z-index:1}
+[data-s=book] #sky{z-index:3}
+.scene,#story{position:relative;z-index:2;display:none}
+[data-s=intro] #intro,[data-s=book] #bookScene{display:flex}
+[data-s=story] #story{display:block;animation:fade 2s}
+@keyframes fade{from{opacity:0}}
+.scene{height:100vh;height:100svh;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.gold{background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+#thanks{font-size:clamp(3rem,16vw,9rem);line-height:1.15;font-weight:700;opacity:0;transition:opacity 1.2s;filter:drop-shadow(0 2px 0 #6b4a12) drop-shadow(0 4px 0 #2d1e04) drop-shadow(0 0 26px #ffc95a88)}
+#thanks.lit{opacity:1}
+#thanks b{display:inline-block;margin:0 .13em;white-space:nowrap}
+#thanks i{display:inline-block;font-style:normal}
+#sub{font-size:clamp(1.4rem,5.6vw,2.2rem);font-style:italic;max-width:22ch;margin-top:.7em;opacity:0;transform:translateY(18px);transition:1.8s}
+#sub.show{opacity:1;transform:none}
+#gate{position:absolute;bottom:10%;display:grid;gap:16px;justify-items:center;transition:.6s}
+#gate.hide{opacity:0;visibility:hidden}
+button{font:inherit;cursor:pointer;color:#ffe9a8;background:none;border:0}
+button:focus-visible{outline:2px solid #ffe9a8;outline-offset:4px}
+.seal{font-size:1.45rem;font-weight:700;color:#2a1a03;background:var(--gg);padding:.75em 1.7em;border-radius:99px;box-shadow:inset 0 0 0 1px #fff3c4,0 8px 30px #0009,0 0 36px #e0b45366;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:inset 0 0 0 1px #fff3c4,0 8px 30px #0009,0 0 70px #ffd374bb}}
+.link{font-size:1.15rem;text-decoration:underline;text-underline-offset:4px;padding:8px}
+#ctl{position:fixed;z-index:5;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;gap:8px}
+#ctl button{width:44px;height:44px;border-radius:50%;border:1px solid #d9ac4a99;background:#03100ccc;font-size:1.3rem}
+#mute[aria-pressed=false]{opacity:.6;text-decoration:line-through}
+
+.stage{perspective:1400px}
+.book{width:min(62vw,310px,46vh);aspect-ratio:5/7;position:relative;transform-style:preserve-3d;transform:rotateX(18deg) rotateZ(-3deg);transition:transform 2.6s cubic-bezier(.6,0,.2,1);animation:rise 1.6s backwards}
+@keyframes rise{from{opacity:0;translate:0 70px}}
+.open.book{transform:translateX(37%) scale(.74) rotateX(14deg)}
+.book>div{position:absolute;inset:0;transform-origin:left center;border-radius:3px 9px 9px 3px}
+.book>.board{background:#08291f;border:2px solid var(--gold);transform:translateZ(-18px);box-shadow:0 34px 70px 14px #000c}
+.book>.block,.book>.leaf{inset:6px 8px 6px 0}
+.book>.block{background:var(--paper);transform:translateZ(-8px);box-shadow:2px 2px #b9a274,4px 4px #efe0bd,6px 6px #b9a274,8px 8px #e3d2a8}
+.book>.leaf{padding:28px 22px;background:repeating-linear-gradient(#0000 0 12px,#6b4a1c44 12px 14px) content-box,linear-gradient(90deg,#a98b55,#f7ebca 16%,#efe0bd 80%,#d6c08f);transform:translateZ(var(--z));transition:transform 2.3s cubic-bezier(.5,0,.2,1) var(--t)}
+.open>.leaf{transform:rotateY(var(--r)) translateZ(var(--z))!important}
+.book>.cover{transform-style:preserve-3d;transform:translateZ(8px);transition:transform 2.3s cubic-bezier(.6,0,.2,1)}
+.open>.cover{transform:rotateY(-176deg) translateZ(8px)}
+.cover>div{position:absolute;inset:0;border-radius:3px 9px 9px 3px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:13% 10% 13% 13%;background:var(--noise),linear-gradient(90deg,#02110c,#14563f 6%,#03140e 10%,#0f4a37 48%,#051f17);box-shadow:inset 0 0 40px #000b}
+.front::before{content:'';position:absolute;inset:9px 9px 9px 20px;border:2px solid var(--gold);outline:1px solid #d9ac4a99;outline-offset:-8px}
+.front h2{font-size:clamp(1.5rem,7.6vw,2.5rem);line-height:1.15;filter:drop-shadow(0 2px 1px #000)}
+.stitch{display:block;width:80%;height:24px;margin:0 auto;background:var(--stitch) repeat-x center}
+.inside{transform:rotateY(180deg);background:var(--noise),#d9c28e;border:9px solid #0a3326}
+.glow{position:absolute;top:-8%;bottom:-8%;left:-55%;width:110%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#fff4c4ee,#ffc75a66 45%,transparent);opacity:0;transform:translateZ(30px);transition:opacity 2.5s 1s}
+.open .glow{opacity:.85}
+#flash{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle,#fff6d0,#d9a646 42%,#03100c 95%);opacity:0;transition:opacity 1.2s}
+#flash.on{opacity:1}
+
+#story{padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+.paper{width:min(720px,100% - 20px);margin:auto;padding:clamp(38px,9vw,72px) clamp(22px,7vw,68px);color:var(--ink);border-radius:4px 11px 6px 13px;background:var(--noise),radial-gradient(ellipse,#f9efd2 35%,#ead7a9 75%,#c7a668);box-shadow:inset 0 0 55px #7a551c88,0 30px 70px #000c}
+.paper h1{font-size:clamp(2.2rem,9.5vw,3.3rem);line-height:1.15;text-align:center;color:#6d4410;margin-bottom:.4em}
+.paper p{font-size:clamp(1.32rem,5.2vw,1.5rem);line-height:1.6;margin:1em 0}
+[data-ink] span,#quote span{opacity:0}
+[data-ink].show span{animation:ink 1.1s forwards;animation-delay:calc(var(--d) + var(--i)*65ms)}
+@keyframes ink{from{opacity:0;filter:blur(5px);color:#b8801f}to{opacity:1;filter:blur(0)}}
+#finale{min-height:100vh;min-height:100svh;margin-top:25vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center;padding:70px 20px}
+#quote{font-size:clamp(2.2rem,9.4vw,4.2rem);line-height:1.25;font-weight:700;max-width:17ch;color:#f6d584;text-shadow:0 2px 0 #6b4a12,0 0 32px #ffc95a88}
+#quote.show span{animation:ink 1.8s forwards;animation-delay:calc(var(--i)*260ms)}
+#sign p{font-size:1.55rem;font-style:italic;opacity:0;transition:opacity 1.8s}
+.name{font-family:var(--script);font-size:clamp(2.8rem,12.5vw,5.8rem);line-height:1.7;white-space:nowrap;padding:0 .15em;clip-path:inset(0 100% 0 0);filter:drop-shadow(0 0 14px #ffc95a66)}
+#again{opacity:0;visibility:hidden;transition:1.5s}
+#sign.write p{opacity:1}
+#sign.write .name{clip-path:inset(0);transition:clip-path 3.5s cubic-bezier(.4,0,.3,1) 1s}
+#sign.write #again{opacity:1;visibility:visible;transition-delay:4.5s}
+@media (prefers-reduced-motion:reduce){body::after,.seal{animation:none}}
+/* плавні переходи та світло */
+.scene{display:flex;position:fixed;inset:0;height:auto;opacity:0;visibility:hidden;transform:scale(1.05);transition:opacity 1.4s,visibility 1.4s,transform 1.8s cubic-bezier(.2,.7,.2,1)}
+[data-s=intro] #intro,[data-s=book] #bookScene{opacity:1;visibility:visible;transform:none}
+[data-s=book] #bookScene.zoom{transform:scale(1.35);transition:transform 2.2s cubic-bezier(.5,0,.8,.5)}
+#sky{animation:fade 3s}
+#thanks{position:relative;opacity:1;filter:none}
+#thanks::before{content:'';position:absolute;inset:-45% -10%;z-index:-1;background:radial-gradient(closest-side,#ffce6a45,#0000);opacity:0;transition:opacity 2.5s}
+#thanks.lit::before{opacity:1}
+#thanks i{opacity:0;will-change:transform,opacity;filter:drop-shadow(0 2px 0 #6b4a12) drop-shadow(0 4px 0 #2d1e04) drop-shadow(0 0 16px #ffc95a77)}
+#thanks.lit i{background-image:linear-gradient(105deg,#0000 40%,#fffef4 50%,#0000 60%),var(--gg);background-size:300% 100%,100% 100%;animation:glint 1.6s ease-in-out calc(var(--i)*110ms) both}
+@keyframes glint{from{background-position:100% 0,0 0}to{background-position:0 0,0 0}}
+.stage{position:relative;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.book{transition:transform 3s cubic-bezier(.65,0,.25,1)}
+.book>.leaf{transition:transform 2.8s cubic-bezier(.6,0,.2,1) var(--t)}
+.book>.cover{transition:transform 2.8s cubic-bezier(.65,0,.25,1)}
+.rays{position:absolute;width:180vmin;height:180vmin;left:calc(50% - 90vmin);top:calc(50% - 90vmin);background:repeating-conic-gradient(#ffd98a2b 0 4deg,#0000 9deg 20deg);-webkit-mask:radial-gradient(closest-side,#000,#0000);mask:radial-gradient(closest-side,#000,#0000);opacity:0;transition:opacity 2.6s 1s;animation:spin 50s linear infinite}
+.rays.open{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+[data-s=story] .paper{animation:rise 2s cubic-bezier(.2,.7,.2,1) backwards}
+[data-ink] span,#quote span{display:inline-block}
+@keyframes ink{from{opacity:0;transform:translateY(.35em);color:#d39a2e}to{opacity:1;transform:none}}
+#sign.write .name{clip-path:inset(0 100% 0 0);transition:none}
+@media (prefers-reduced-motion:reduce){.rays,.stage{animation:none}}
+/* ПК і телефон */
+#thanks{font-size:clamp(2.8rem,min(16vw,24vh),10rem)}
+#sub{font-size:clamp(1.15rem,min(5.6vw,4.2vh),2.2rem)}
+#gate{bottom:max(6%,16px)}
+.book{width:min(62vw,430px,50vh)}
+.front h2{font-size:min(7.4vw,5.4vh,2.9rem)}
+.rays{width:min(180vmin,1300px);height:min(180vmin,1300px);left:calc(50% - min(90vmin,650px));top:calc(50% - min(90vmin,650px))}
+.seal{transition:scale .3s,filter .3s}
+@media (min-width:900px){.paper{width:800px;padding:80px 96px}.paper p{font-size:1.55rem}#story{padding-top:90px}}
+@media (max-height:520px){#gate{grid-auto-flow:column;align-items:center;bottom:10px}.seal{font-size:1.15rem}#sub{margin-top:.2em}}
+@media (hover:hover){.seal:hover{filter:brightness(1.12);scale:1.05}#ctl button:hover{background:#0e3f31}.link:hover{color:#fff}}
+#sub,#quote,.paper h1{text-wrap:balance}
+</style>
+</head>
+<body data-s="intro">
+<div id="shade"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav id="ctl">
+  <button id="replay" aria-label="Переглянути ще раз" hidden>↻</button>
+  <button id="mute" aria-label="Музика" aria-pressed="false">♪</button>
+</nav>
+
+<section id="intro" class="scene">
+  <h1 id="thanks" aria-label="Дякую Вам!"></h1>
+  <p id="sub">Ірино Юріївно, це привітання саме для Вас</p>
+  <div id="gate">
+    <button id="start" class="seal">Відкрити привітання</button>
+    <button id="quiet" class="link">Відкрити без звуку</button>
+  </div>
+</section>
+
+<section id="bookScene" class="scene">
+  <i class="rays"></i>
+  <div class="stage"><div class="book">
+    <div class="board"></div>
+    <div class="block"></div>
+    <div class="leaf" style="--z:1px;--r:-150deg;--t:1.5s"></div>
+    <div class="leaf" style="--z:2px;--r:-161deg;--t:1.1s"></div>
+    <div class="leaf" style="--z:3px;--r:-170deg;--t:.7s"></div>
+    <div class="leaf" style="--z:.7px;--r:-38deg;--t:2s"></div>
+    <div class="leaf" style="--z:.4px;--r:-14deg;--t:2.3s"></div>
+    <div class="cover">
+      <div class="front"><i class="stitch"></i><h2 class="gold">Магія українського слова</h2><i class="stitch"></i></div>
+      <div class="inside"></div>
+    </div>
+    <span class="glow"></span>
+  </div></div>
+</section>
+<div id="flash"></div>
+
+<main id="story">
+  <article class="paper">
+    <h1 data-ink>Шановна Ірино Юріївно!</h1>
+    <i class="stitch"></i>
+    <p data-ink>Кажуть, що слова мають особливу силу. Вони можуть надихати, підтримувати, дарувати радість і залишатися в пам'яті на довгі роки. І саме Ви навчаєте нас розуміти цю силу, відчувати красу рідної мови та знаходити правильні слова.</p>
+    <p data-ink>Дякую Вам за знання, терпіння, мудрість і за кожен урок української мови. За Вашу працю, підтримку та вміння ділитися не лише знаннями, а й любов'ю до українського слова.</p>
+    <p data-ink>Зараз, коли я вже в 11 класі, особливо розумію, наскільки цінними є люди, які залишають після себе не просто знання, а й добрі спогади та важливі життєві уроки.</p>
+    <p data-ink>Бажаю Вам міцного здоров'я, щирої радості, душевного спокою, невичерпного натхнення та вдячних учнів. Нехай кожен день приносить приємні моменти, нехай здійснюються мрії, а Ваша доброта завжди повертається до Вас сторицею.</p>
+    <p data-ink>Дякую Вам за те, що навчаєте не просто української мови, а й любові до слова!</p>
+    <i class="stitch"></i>
+  </article>
+  <section id="finale">
+    <blockquote id="quote">«Деякі уроки закінчуються, але вдячність залишається назавжди».</blockquote>
+    <div id="sign">
+      <p>З повагою та вдячністю,</p>
+      <div class="name gold">Доросик Назар</div>
+      <button id="again" class="link">Переглянути ще раз</button>
+    </div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const body = document.body, cv = $('#sky'), g = cv.getContext('2d');
+const ABC = 'АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd = (a, b) => a + Math.random() * (b - a);
+let W, H, last = 0, px = 0, py = 0, mx = 0, my = 0, emit = 0;
+let letters = [], dust = [], sparks = [], timers = [], marks = [], trail = 0, pen = 0;
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+/* ---------- Canvas: об'ємні літери та золотий пил ---------- */
+const cache = {};
+function sprite(ch, res) {            // мала роздільність = м'яке боке
+  if (cache[ch + res]) return cache[ch + res];
+  const c = document.createElement('canvas'); c.width = c.height = res;
+  const x = c.getContext('2d'), m = res / 2;
+  x.font = `700 ${res * .7}px "Cormorant Garamond", Georgia, serif`;
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillStyle = '#5a3c0c';
+  for (let i = 4; i; i--) x.fillText(ch, m + i * res / 130, m + i * res / 130);
+  const gr = x.createLinearGradient(0, res * .15, res, res * .85);
+  ['#9a6c1f', '#ffe9a8', '#c6922f', '#fff3c4', '#a87824'].forEach((col, i) => gr.addColorStop(i / 4, col));
+  x.fillStyle = gr; x.fillText(ch, m, m);
+  return cache[ch + res] = c;
+}
+const spark = document.createElement('canvas');
+spark.width = spark.height = 32;
+{
+  const x = spark.getContext('2d'), r = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+  r.addColorStop(0, '#fff8d8'); r.addColorStop(.25, '#ffd36bcc'); r.addColorStop(1, '#ffb83000');
+  x.fillStyle = r; x.fillRect(0, 0, 32, 32);
+}
+function resize() {
+  const d = Math.min(devicePixelRatio || 1, 1.5);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * d; cv.height = H * d;
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  g.setTransform(d, 0, 0, d, 0, 0);
+}
+function seed() {
+  const small = W < 700;
+  letters = Array.from({ length: small ? 42 : 80 }, (_, i) => {
+    const z = Math.random();
+    return { ch: ABC[i % ABC.length], x: rnd(0, W), y: rnd(0, H), z, p: rnd(0, 6.3), v: (.08 + z * .35) * (calm ? .3 : 1) };
+  }).sort((a, b) => a.z - b.z);
+  dust = Array.from({ length: small ? 110 : 220 }, () => ({ x: rnd(0, W), y: rnd(0, H), s: rnd(2, 9), v: rnd(.05, .3), p: rnd(0, 6.3) }));
+}
+function put(img, x, y, s, rot, sx) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(sx, 1);
+  g.drawImage(img, -s / 2, -s / 2, s, s); g.restore();
+}
+function frame(t) {
+  const dt = Math.min((t - last) / 16.7, 3); last = t;
+  const S = body.dataset.s, dim = S === 'book' ? .3 : S === 'story' ? .65 : 1;
+  px += (mx - px) * .04; py += (my - py) * .04;
+  g.clearRect(0, 0, W, H);
+  for (const l of letters) {
+    l.y -= l.v * dt; l.x += Math.sin(t / 3000 + l.p) * l.z * .25 * dt;
+    if (l.y < -90) { l.y = H + 90; l.x = rnd(0, W); }
+    const near = l.z > .84;
+    g.globalAlpha = (near ? .25 : .12 + l.z * .6) * dim;
+    put(sprite(l.ch, near || l.z < .2 ? 30 : 128),
+      l.x + px * (l.z - .3) * 70, l.y + py * (l.z - .3) * 70,
+      (14 + l.z * l.z * (near ? 130 : 85)) * Math.max(1, Math.min(W / 900, 1.6)), Math.sin(t / 4000 + l.p) * .6, .7 + .3 * Math.cos(t / 1800 + l.p * 3));
+  }
+  g.globalCompositeOperation = 'lighter';
+  for (const d of dust) {
+    d.y -= d.v * dt; if (d.y < -10) d.y = H + 10;
+    g.globalAlpha = .25 + .45 * Math.abs(Math.sin(t / 1400 + d.p));
+    g.drawImage(spark, d.x + Math.sin(t / 2500 + d.p) * 14 + px * d.s * 3, d.y + py * d.s * 3, d.s, d.s);
+  }
+  if (t < emit) for (let i = 0; i < 4; i++) {
+    const a = rnd(3.5, 5.9), v = rnd(1, 5);
+    sparks.push({ x: W / 2 + rnd(-30, 30), y: H / 2 + rnd(-40, 60), vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, s: rnd(3, 13) });
+  }
+  sparks = sparks.filter(s => (s.life -= .009 * dt) > 0);
+  for (const s of sparks) {
+    s.x += s.vx * dt; s.y += s.vy * dt; s.vx *= .99; s.vy = s.vy * .99 + .012 * dt;
+    g.globalAlpha = s.life; g.drawImage(spark, s.x, s.y, s.s, s.s);
+  }
+  g.globalCompositeOperation = 'source-over';
+  if (t < trail) for (const el of marks) if (Math.random() < .35) {
+    const r = el.getBoundingClientRect();
+    spawn(r.x + r.width / 2, r.y + r.height / 2, 1, .6);
+  }
+  if (pen && t > pen) {             // золоте «перо» пише підпис
+    const n = $('.name'), r = n.getBoundingClientRect(), p = Math.min((t - pen) / 3800, 1), e = p * p * (3 - 2 * p);
+    n.style.clipPath = `inset(-20% ${100 - e * 100}% -20% 0)`;
+    if (p < 1) spawn(r.x + r.width * e, r.y + r.height * rnd(.35, .65), 3, .7); else pen = 0;
+  }
+  g.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+function spawn(x, y, n, v) {
+  while (n--) sparks.push({ x: x + rnd(-6, 6), y: y + rnd(-6, 6), vx: rnd(-v, v), vy: rnd(-v, v), life: rnd(.4, .85), s: rnd(4, 11) });
+}
+function gather() {
+  marks = $$('#thanks i');
+  marks.forEach((el, i) => {
+    const r = el.getBoundingClientRect(), a = i / marks.length * 6.3 + rnd(-.4, .4);
+    const dx = W / 2 + Math.cos(a) * W * .6 - r.x - r.width / 2, dy = H / 2 + Math.sin(a) * H * .45 - r.y - r.height / 2;
+    el.animate([
+      { opacity: 0, transform: `translate3d(${dx}px,${dy}px,0) rotate(${rnd(-150, 150)}deg) rotateY(${rnd(-360, 360)}deg) scale(${rnd(.25, 2.6)})` },
+      { opacity: 1, offset: .35 },
+      { opacity: 1, transform: 'translate3d(0,0,0) rotate(0deg) rotateY(0deg) scale(1)' }
+    ], { duration: 3200, delay: i * 90, easing: 'cubic-bezier(.25,.75,.2,1)', fill: 'both' });
+  });
+  trail = performance.now() + 3600;
+}
+
+/* ---------- Звук: синтезована спокійна музика (без файлів) ---------- */
+let ac, out, rev, sound = false, chord = 0;
+const CHORDS = [[146.8, 220, 293.7, 370, 440], [123.5, 185, 246.9, 293.7, 370], [98, 196, 246.9, 293.7, 392], [110, 220, 277.2, 329.6, 440]];
+function tone(f, at, dur, vol, type = 'sine', attack = .02) {
+  const o = ac.createOscillator(), v = ac.createGain();
+  o.type = type; o.frequency.value = f;
+  v.gain.setValueAtTime(0, at);
+  v.gain.linearRampToValueAtTime(vol, at + attack);
+  v.gain.exponentialRampToValueAtTime(.0001, at + dur);
+  o.connect(v); v.connect(out); v.connect(rev);
+  o.start(at); o.stop(at + dur + .1);
+}
+function music() {
+  if (!sound || ac.state !== 'running') return;
+  const c = CHORDS[chord++ % 4], t = ac.currentTime;
+  c.slice(0, 3).forEach(f => tone(f, t, 8.5, .03, 'sine', 2.5));
+  [1, 2, 3, 4, 3, 2].forEach((n, i) => tone(c[n] * 2, t + .6 + i * .95, 2.8, .022, 'triangle'));
+}
+function setSound(on) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  sound = on; $('#mute').setAttribute('aria-pressed', on);
+  if (on && !ac) {
+    ac = new AC(); out = ac.createGain(); out.connect(ac.destination);
+    rev = ac.createConvolver();
+    const n = ac.sampleRate * 3, b = ac.createBuffer(2, n, ac.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = rnd(-.35, .35) * (1 - i / n) ** 3; }
+    rev.buffer = b; rev.connect(out);
+    setInterval(music, 5900);
+    ac.resume().then(music);
+  } else if (ac) ac.resume();
+  if (ac) out.gain.setTargetAtTime(on ? 1 : 0, ac.currentTime, .25);
+}
+function chime(notes, gap = .13) {
+  if (sound) notes.forEach((f, i) => tone(f, ac.currentTime + i * gap, 2.6, .045));
+}
+function whoosh() {
+  if (!sound) return;
+  const n = ac.sampleRate * 2.4, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = rnd(-1, 1) * Math.sin(Math.PI * i / n) ** 2;
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain(), t = ac.currentTime;
+  s.buffer = b; f.type = 'bandpass'; v.gain.value = .09;
+  f.frequency.setValueAtTime(250, t); f.frequency.exponentialRampToValueAtTime(2600, t + 2.4);
+  s.connect(f); f.connect(v); v.connect(out); v.connect(rev); s.start();
+  chime([293.7, 440, 587.3, 740], .4);
+}
+
+/* ---------- Сцени ---------- */
+function start() {
+  $('#gate').classList.add('hide'); $('#replay').hidden = false;
+  later(() => { gather(); chime([587, 740, 880, 988, 1175, 1480, 1760, 1976, 2350], .17); }, 500);
+  later(() => {
+    $('#thanks').classList.add('lit');
+    const r = $('#thanks').getBoundingClientRect();
+    for (let i = 0; i < 40; i++) spawn(r.x + rnd(0, r.width), r.y + rnd(0, r.height), 2, 2.2);
+  }, 4300);
+  later(() => $('#sub').classList.add('show'), 5500);
+  later(book, 10500);
+}
+function book() {
+  body.dataset.s = 'book';
+  later(() => { $('.book').classList.add('open'); $('.rays').classList.add('open'); whoosh(); emit = performance.now() + 4000; }, 1700);
+  later(() => $('#bookScene').classList.add('zoom'), 5600);
+  later(() => $('#flash').classList.add('on'), 6400);
+  later(story, 7800);
+}
+function story() {
+  body.dataset.s = 'story'; scrollTo(0, 0); $('#flash').classList.remove('on');
+  queue = performance.now() + 900;
+  $$('[data-ink]').forEach(el => ink.observe(el));
+  finale.observe($('#quote'));
+}
+function replay() {
+  timers.forEach(clearTimeout); timers = []; sparks = []; emit = trail = pen = 0; $('.name').style.clipPath = '';
+  $$('#thanks i').forEach(el => el.getAnimations().forEach(a => a.cancel()));
+  ink.disconnect(); finale.disconnect();
+  $$('.lit,.show,.open,.write,.on,.zoom').forEach(el => el.classList.remove('lit', 'show', 'open', 'write', 'on', 'zoom'));
+  body.classList.remove('dark'); body.dataset.s = 'intro'; scrollTo(0, 0);
+  void body.offsetWidth; start();
+}
+
+/* ---------- Поява тексту «чорнилом» ---------- */
+$$('[data-ink], #quote').forEach(el => {
+  el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ');
+});
+$('#thanks').innerHTML = 'ДЯКУЮ ВАМ!'.split(' ')
+  .map(w => `<b>${[...w].map(c => `<i class="gold">${c}</i>`).join('')}</b>`).join(' ');
+$$('#thanks i').forEach((el, i) => el.style.setProperty('--i', i));
+let queue = 0;
+const ink = new IntersectionObserver(list => list.forEach(e => {
+  if (!e.isIntersecting || e.target.classList.contains('show')) return;
+  const now = performance.now(), delay = Math.max(0, queue - now);
+  e.target.style.setProperty('--d', delay + 'ms'); e.target.classList.add('show');
+  queue = now + delay + e.target.children.length * 65;
+}), { rootMargin: '0px 0px -8% 0px' });
+const finale = new IntersectionObserver(([e]) => {
+  body.classList.toggle('dark', e.isIntersecting);
+  if (!e.isIntersecting || e.target.classList.contains('show')) return;
+  e.target.classList.add('show');
+  chime([392, 494, 587, 784, 988, 1175], .3);
+  later(() => { $('#sign').classList.add('write'); pen = performance.now() + 1000; chime([880, 1175, 1480], .35); }, 3200);
+}, { threshold: .6 });
+
+$('#start').onclick = () => { setSound(true); start(); };
+$('#quiet').onclick = () => { setSound(false); start(); };
+$('#mute').onclick = () => setSound(!sound);
+$('#replay').onclick = $('#again').onclick = replay;
+addEventListener('resize', () => { if (innerWidth === W && Math.abs(innerHeight - H) < 160) return; const w = W; resize(); if (w !== W) seed(); });
+addEventListener('pointermove', e => { mx = e.clientX / W - .5; my = e.clientY / H - .5; });
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
+
+resize(); seed();
+Promise.race([document.fonts.load('700 100px "Cormorant Garamond"', ABC), new Promise(r => setTimeout(r, 2000))])
+  .catch(() => {}).finally(() => {
+    Object.keys(cache).forEach(k => delete cache[k]);
+    requestAnimationFrame(frame);
+  });
+</script>
+</body>
+</html>
